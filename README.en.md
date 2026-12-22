@@ -8,7 +8,7 @@ A seller ships from their own warehouse and updates marketplace stock by hand. U
 
 ## Try it in a minute
 
-You only need Python 3.12. The demo uses fictional data and a local Wildberries stub, so no token or network access is required.
+You only need Python 3.12. The demo uses a ready-made example and a local Wildberries stub, so no token or network access is required.
 
 ```sh
 python3 demo.py
@@ -38,4 +38,4 @@ python3 -m wbstocks --once # a single pass
 
 Tests: `python3 -m unittest discover -s tests -t .`
 
-Built for a test assignment and checked against a training environment. It has not run in a live shop. The code was written with Claude Code.
+Checked against a test environment. The code was written with Claude Code.
