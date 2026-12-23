@@ -5,8 +5,8 @@ import os
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from . import config as configmod
 from . import stocksfile
@@ -14,7 +14,10 @@ from .stocksfile import norm_wh
 from .wb import ApiError, AuthError, Client
 
 log = logging.getLogger("wbstocks.sync")
-MSK = ZoneInfo("Europe/Moscow")
+try:
+    MSK = ZoneInfo("Europe/Moscow")
+except ZoneInfoNotFoundError:  # чистый Python на Windows без пакета tzdata
+    MSK = timezone(timedelta(hours=3), "MSK")
 MAP_REFRESH_SEC = 600   # незнакомые баркоды перепроверяем не чаще раза в 10 минут
 LIST_CAP = 500   # сколько строк «не прошло / плохих» хранить для страницы
 
